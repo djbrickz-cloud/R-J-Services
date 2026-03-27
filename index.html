@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Online Presence — R&J Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f8fc;
+    --white: #ffffff;
+    --navy: #0b1628;
+    --navy2: #162036;
+    --red: #c62828;
+    --blue: #1565c0;
+    --green: #1b5e20;
+    --green-bg: #e8f5e9;
+    --red-bg: #fdecea;
+    --yellow-bg: #fff8e1;
+    --border: #e2e8f0;
+    --text: #1a1a2e;
+    --muted: #64748b;
+    --subtle: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Source Sans 3', sans-serif; line-height: 1.6; }
+
+  .top-stripe { height: 5px; background: linear-gradient(90deg, var(--red) 0%, var(--red) 50%, var(--blue) 50%, var(--blue) 100%); }
+
+  .page-header { background: var(--navy); padding: 40px; position: relative; overflow: hidden; }
+  .page-header::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(198,40,40,0.15) 0%, transparent 50%, rgba(21,101,192,0.15) 100%); }
+
+  .header-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .from-line { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+  .header-title { font-family: 'Oswald', sans-serif; font-size: clamp(26px, 5vw, 44px); font-weight: 700; color: white; line-height: 1.05; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .header-title .co { color: #90caf9; }
+  .header-sub { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 420px; line-height: 1.55; }
+
+  .score-badge { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 20px 24px; text-align: center; min-width: 130px; }
+  .score-label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+  .score-num { font-family: 'Oswald', sans-serif; font-size: 48px; font-weight: 700; color: #ef9a9a; line-height: 1; margin-bottom: 2px; }
+  .score-out { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+  .personal-note { background: var(--navy2); border-left: 4px solid #90caf9; padding: 28px 40px; }
+  .note-inner { max-width: 760px; margin: 0 auto; display: flex; gap: 18px; align-items: flex-start; }
+  .note-avatar { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; display: flex; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.15); }
+  .av-hot { flex: 1; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .av-cold { flex: 1; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .note-text { flex: 1; font-size: 14.5px; color: rgba(255,255,255,0.7); line-height: 1.7; font-style: italic; }
+  .note-text strong { color: white; font-style: normal; }
+  .note-sig { margin-top: 10px; font-size: 13px; color: rgba(255,255,255,0.4); font-style: normal; }
+
+  .content { max-width: 760px; margin: 0 auto; padding: 44px 40px; }
+  .sec { margin-bottom: 44px; }
+  .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--subtle); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .sec-label::before { content: ''; width: 16px; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); border-radius: 2px; flex-shrink: 0; }
+
+  .finding { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 10px; display: flex; gap: 16px; align-items: flex-start; transition: transform 0.15s; }
+  .finding:hover { transform: translateX(3px); }
+  .finding.critical { border-left: 3px solid var(--red); background: var(--red-bg); }
+  .finding.warning { border-left: 3px solid #f59e0b; background: var(--yellow-bg); }
+  .finding.good { border-left: 3px solid #2e7d32; background: var(--green-bg); }
+  .f-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .f-title { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; color: var(--navy); }
+  .f-desc { font-size: 13.5px; color: #555; line-height: 1.6; }
+  .f-tag { font-size: 10px; font-weight: 700; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; font-family: 'Oswald', sans-serif; display: inline-block; }
+  .tag-critical { color: var(--red); }
+  .tag-warn { color: #b45309; }
+  .tag-good { color: #2e7d32; }
+
+  .compare-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--navy); }
+  thead th { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 13px 18px; text-align: left; color: rgba(255,255,255,0.55); font-weight: 400; }
+  thead th:not(:first-child) { text-align: center; }
+  tbody td { padding: 13px 18px; font-size: 13.5px; border-bottom: 1px solid var(--border); color: var(--text); }
+  tbody td:not(:first-child) { text-align: center; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.you td { background: rgba(198,40,40,0.04); }
+  tbody tr.you td:first-child { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 15px; color: var(--red); }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: 'Oswald', sans-serif; }
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-green { background: var(--green-bg); color: #2e7d32; }
+  .pill-yellow { background: var(--yellow-bg); color: #92400e; }
+  .pill-gray { background: #f1f5f9; color: var(--muted); }
+
+  .opportunity { background: var(--navy); border-radius: 14px; padding: 32px; margin-bottom: 12px; }
+  .opp-num { font-family: 'Oswald', sans-serif; font-size: 52px; font-weight: 700; color: #90caf9; line-height: 1; margin-bottom: 8px; }
+  .opp-title { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; color: white; text-transform: uppercase; margin-bottom: 10px; }
+  .opp-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+  .plan-steps { display: flex; flex-direction: column; gap: 0; }
+  .plan-step { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .plan-step:last-child { border-bottom: none; }
+  .step-num { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 700; flex-shrink: 0; color: white; }
+  .step-num.r { background: var(--red); }
+  .step-num.b { background: var(--blue); }
+  .step-num.rb { background: linear-gradient(135deg, var(--red), var(--blue)); }
+  .step-title { font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy); margin-bottom: 5px; }
+  .step-desc { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .step-time { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; font-family: 'Oswald', sans-serif; }
+
+  .cta-block { background: linear-gradient(135deg, var(--navy) 0%, #1a0505 40%, #051a3a 100%); border-radius: 14px; padding: 40px; text-align: center; color: white; margin-top: 44px; position: relative; overflow: hidden; }
+  .cta-block::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--red), var(--blue)); }
+  .cta-block h2 { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; line-height: 1.1; }
+  .cta-block p { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 28px; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-r { background: linear-gradient(135deg, var(--red), #8b0000); color: white; font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 700; padding: 13px 30px; border-radius: 8px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: all 0.2s; box-shadow: 0 4px 18px rgba(198,40,40,0.4); }
+  .btn-r:hover { transform: translateY(-2px); }
+  .btn-b { background: linear-gradient(135deg, var(--blue), #0a2472); color: white; font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 700; padding: 13px 30px; border-radius: 8px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: all 0.2s; box-shadow: 0 4px 18px rgba(21,101,192,0.4); }
+  .btn-b:hover { transform: translateY(-2px); }
+  .cta-note { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 16px; }
+
+  footer { text-align: center; padding: 28px; font-size: 12px; color: var(--subtle); border-top: 1px solid var(--border); margin-top: 20px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  .page-header, .personal-note, .content { animation: fadeUp 0.5s ease both; }
+
+  @media (max-width: 600px) {
+    .page-header, .personal-note { padding-left: 20px; padding-right: 20px; }
+    .content { padding: 32px 20px; }
+    .header-inner { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<div class="page-header">
+  <div class="header-inner">
+    <div>
+      <div class="from-line">Prepared by Brandon · Local Lift SEO Solutions</div>
+      <div class="header-title">Ronald,<br>Here's What I Found on<br><span class="co">R&J Services</span></div>
+      <p class="header-sub">I put this together right after we spoke today. Everything below is pulled straight from Google and Yelp. Let's go over it on our call tomorrow.</p>
+    </div>
+    <div class="score-badge">
+      <div class="score-label">Presence Score</div>
+      <div class="score-num">8</div>
+      <div class="score-out">out of 100</div>
+    </div>
+  </div>
+</div>
+
+<div class="personal-note">
+  <div class="note-inner">
+    <div class="note-avatar">
+      <div class="av-hot">🔥</div>
+      <div class="av-cold">❄️</div>
+    </div>
+    <div class="note-text">
+      "Ronald, I appreciate you taking the time to talk today. I went and looked up R&J Services right after we got off the phone. <strong>The work is clearly there, the online presence just isn't.</strong> That's actually the easiest kind of problem to fix. Here's exactly what I found and what I'd do about it."
+      <div class="note-sig">— Brandon, Local Lift SEO Solutions</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="sec">
+    <div class="sec-label">What I Found</div>
+
+    <div class="finding critical">
+      <div class="f-icon">🌐</div>
+      <div>
+        <div class="f-title">No Website</div>
+        <div class="f-desc">R&J Services has no website. When someone in Lithia Springs searches for HVAC help tonight, there is nowhere for them to land, nothing to read, no phone number to click. You are completely off the map for anyone who doesn't already have your number.</div>
+        <div class="f-tag tag-critical">Critical — Every online search goes to a competitor</div>
+      </div>
+    </div>
+
+    <div class="finding critical">
+      <div class="f-icon">📍</div>
+      <div>
+        <div class="f-title">No Google Presence at All</div>
+        <div class="f-desc">You have a Yelp listing but zero presence on Google. That matters because 90% of people searching for local HVAC service are searching on Google, not Yelp. Right now if someone types "HVAC Lithia Springs" into Google, R&J Services does not exist.</div>
+        <div class="f-tag tag-critical">Critical — Invisible where customers are actually searching</div>
+      </div>
+    </div>
+
+    <div class="finding critical">
+      <div class="f-icon">⭐</div>
+      <div>
+        <div class="f-title">Zero Reviews Anywhere</div>
+        <div class="f-desc">No reviews on Google, no reviews on Yelp. Reviews are the number one thing homeowners look at before calling an HVAC company. Without them, even if someone finds you, there is nothing there to make them pick up the phone.</div>
+        <div class="f-tag tag-critical">Critical — No social proof to convert visitors into calls</div>
+      </div>
+    </div>
+
+    <div class="finding warning">
+      <div class="f-icon">📱</div>
+      <div>
+        <div class="f-title">No Way to Reach You From a Phone Search</div>
+        <div class="f-desc">Most HVAC searches happen on a mobile phone, often at night or on weekends when something breaks. Right now there is no click-to-call, no mobile page, no way for someone to find you and reach out in under 30 seconds. That's when you lose them.</div>
+        <div class="f-tag tag-warn">High Priority — Mobile is where decisions happen</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">How You Stack Up Right Now</div>
+    <div class="compare-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Website</th>
+            <th>Google</th>
+            <th>Reviews</th>
+            <th>Stars</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="you">
+            <td>R&J Services</td>
+            <td><span class="pill pill-red">None</span></td>
+            <td><span class="pill pill-red">No</span></td>
+            <td><span class="pill pill-red">0</span></td>
+            <td><span class="pill pill-gray">None</span></td>
+          </tr>
+          <tr>
+            <td>Bardi HVAC</td>
+            <td><span class="pill pill-green">Yes</span></td>
+            <td><span class="pill pill-green">Yes</span></td>
+            <td><span class="pill pill-yellow">4</span></td>
+            <td><span class="pill pill-yellow">3.0★</span></td>
+          </tr>
+          <tr>
+            <td>Dr Fahrenheit HVAC</td>
+            <td><span class="pill pill-yellow">Basic</span></td>
+            <td><span class="pill pill-green">Yes</span></td>
+            <td><span class="pill pill-yellow">2</span></td>
+            <td><span class="pill pill-yellow">2.5★</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:10px;font-style:italic;">Your two main competitors have a combined 6 reviews and neither one is above 3 stars. That bar is low. You could pass both of them in 30 days.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">The Opportunity in Lithia Springs</div>
+    <div class="opportunity">
+      <div class="opp-num">30</div>
+      <div class="opp-title">Days to Own Lithia Springs HVAC Searches</div>
+      <div class="opp-desc">Bardi has 4 reviews at 3 stars. Dr Fahrenheit has 2 reviews at 2.5 stars. Neither one has a strong presence. The market in Lithia Springs is genuinely wide open right now. The first HVAC company to show up with a clean site, a proper Google profile, and a handful of solid reviews is going to own that search. That can be R&J Services.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-label">What I Would Build for You</div>
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:8px 24px;">
+      <div class="plan-steps">
+        <div class="plan-step">
+          <div class="step-num r">1</div>
+          <div>
+            <div class="step-title">Google Business Profile Set Up</div>
+            <div class="step-desc">Get R&J Services on Google Maps properly. Optimized for Lithia Springs HVAC searches so you show up when someone nearby needs heating or cooling help. This is the fastest win.</div>
+            <div class="step-time">Live in 1 week</div>
+          </div>
+        </div>
+        <div class="plan-step">
+          <div class="step-num b">2</div>
+          <div>
+            <div class="step-title">Local Website Built to Rank</div>
+            <div class="step-desc">A fast mobile-first site built specifically for Lithia Springs searches. Your services, your phone number front and center, and the content Google needs to rank you above Bardi and Dr Fahrenheit.</div>
+            <div class="step-time">Live in 2 weeks</div>
+          </div>
+        </div>
+        <div class="plan-step">
+          <div class="step-num rb">3</div>
+          <div>
+            <div class="step-title">Automated Review System</div>
+            <div class="step-desc">After every job your customer gets a simple follow up that makes leaving a Google review effortless. In 30 days you will have more reviews than both of your competitors combined.</div>
+            <div class="step-time">Running in 1 week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <h2>Ready to Talk Tomorrow, Ronald?</h2>
+    <p>Everything above is already in motion. Our call tomorrow at 1:45pm is just walking you through the plan and answering any questions you have.</p>
+    <div class="cta-btns">
+      <a href="tel:+17024007959" class="btn-r">Call Brandon</a>
+      <a href="mailto:brandonrbjackson@gmail.com?subject=Ready to Talk — R&J Services" class="btn-b">Send a Message</a>
+    </div>
+    <div class="cta-note">No pressure. Just a conversation.</div>
+  </div>
+
+</div>
+
+<footer>
+  Prepared by Brandon · Local Lift SEO Solutions · brandonrbjackson@gmail.com<br>
+  <span style="opacity:0.6">Audit based on publicly available information gathered today.</span>
+</footer>
+
+</body>
+</html>
